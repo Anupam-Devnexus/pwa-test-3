@@ -59,51 +59,51 @@ const Menu = () => {
   const renderCategory = (category, idx) => {
     if (!category) return null;
 
-    return (
-      <motion.section
-        key={category.title || idx}
-        ref={(el) => (refs.current[category.title] = el)}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: idx * 0.1 }}
-        className="mb-16"
-      >
-        {/* Section Title */}
-        <div className="relative mb-10">
-          <h2 className="text-3xl font-extrabold text-amber-800 inline-block relative">
-            {category.title}
-          </h2>
-          <div className="h-1 w-16 bg-amber-500 rounded-full mt-2"></div>
-        </div>
+    // return (
+    //   <motion.section
+    //     key={category.title || idx}
+    //     ref={(el) => (refs.current[category.title] = el)}
+    //     initial={{ opacity: 0, y: 30 }}
+    //     whileInView={{ opacity: 1, y: 0 }}
+    //     viewport={{ once: true }}
+    //     transition={{ duration: 0.4, delay: idx * 0.1 }}
+    //     className="mb-16"
+    //   >
+    //     {/* Section Title */}
+    //     <div className="relative mb-10">
+    //       <h2 className="text-3xl font-extrabold text-amber-800 inline-block relative">
+    //         {category.title}
+    //       </h2>
+    //       <div className="h-1 w-16 bg-amber-500 rounded-full mt-2"></div>
+    //     </div>
 
-        {/* Items */}
-        {filterItems(category.items).length > 0 ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {filterItems(category.items).map((item) => (
-              <motion.div
-                key={item.id}
-                ref={(el) => (refs.current[item.name] = el)}
-                whileHover={{ scale: 1.02 }}
-              >
-                <FoodCard
-                  item={item}
-                  quantity={getQuantity(item.id)}
-                  onAdd={addToCart}
-                  onRemove={removeFromCart}
-                  onIncrease={increaseQty}
-                  onDecrease={decreaseQty}
-                />
-              </motion.div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-gray-400 italic">
-            No items found in this category.
-          </p>
-        )}
-      </motion.section>
-    );
+    //     {/* Items */}
+    //     {filterItems(category.items).length > 0 ? (
+    //       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+    //         {filterItems(category.items).map((item) => (
+    //           <motion.div
+    //             key={item.id}
+    //             ref={(el) => (refs.current[item.name] = el)}
+    //             whileHover={{ scale: 1.02 }}
+    //           >
+    //             <FoodCard
+    //               item={item}
+    //               quantity={getQuantity(item.id)}
+    //               onAdd={addToCart}
+    //               onRemove={removeFromCart}
+    //               onIncrease={increaseQty}
+    //               onDecrease={decreaseQty}
+    //             />
+    //           </motion.div>
+    //         ))}
+    //       </div>
+    //     ) : (
+    //       <p className="text-gray-400 italic">
+    //         No items found in this category.
+    //       </p>
+    //     )}
+    //   </motion.section>
+    // );
   };
 
   const allProducts = response.flatMap((cat) =>
@@ -295,3 +295,4 @@ const Menu = () => {
 };
 
 export default Menu;
+
